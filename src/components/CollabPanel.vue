@@ -186,6 +186,20 @@ function onDisconnect() {
               {{ peers.length + 1 }} {{ peers.length === 0 ? 'person' : 'people' }} in this room
             </div>
 
+            <div class="mb-4 flex items-center justify-between">
+              <span class="text-xs font-medium text-surface">Anonymous Mode</span>
+              <button
+                class="relative inline-flex h-4 w-7 cursor-pointer items-center rounded-full transition-colors"
+                :class="state.isAnonymous ? 'bg-accent' : 'bg-surface/20'"
+                @click="collab.toggleAnonymous"
+              >
+                <span
+                  class="inline-block size-3 transform rounded-full bg-white transition-transform"
+                  :class="state.isAnonymous ? 'translate-x-3.5' : 'translate-x-0.5'"
+                />
+              </button>
+            </div>
+
             <button
               data-test-id="collab-disconnect"
               class="flex h-7 w-full cursor-pointer items-center justify-center rounded border border-border bg-transparent text-xs text-muted hover:bg-hover hover:text-surface"

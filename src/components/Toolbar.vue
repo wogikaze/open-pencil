@@ -47,7 +47,9 @@ const toolLabels: Record<Tool, string> = {
   STAR: 'Star',
   PEN: 'Pen',
   TEXT: 'Text',
-  HAND: 'Hand'
+  HAND: 'Hand',
+  STICKY: 'Sticky',
+  CONNECTOR: 'Connector'
 }
 
 const toolShortcuts: Record<Tool, string> = {
@@ -61,7 +63,9 @@ const toolShortcuts: Record<Tool, string> = {
   STAR: '',
   PEN: 'P',
   TEXT: 'T',
-  HAND: 'H'
+  HAND: 'H',
+  STICKY: 'N',
+  CONNECTOR: 'C'
 }
 
 function isActive(tool: ToolDef): boolean {

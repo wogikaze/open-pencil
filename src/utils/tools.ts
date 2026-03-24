@@ -2,11 +2,13 @@ import IconCircle from '~icons/lucide/circle'
 import IconFrame from '~icons/lucide/frame'
 import IconHand from '~icons/lucide/hand'
 import IconLayoutGrid from '~icons/lucide/layout-grid'
+import IconLink from '~icons/lucide/link'
 import IconMinus from '~icons/lucide/minus'
 import IconMousePointer from '~icons/lucide/mouse-pointer'
 import IconPenTool from '~icons/lucide/pen-tool'
 import IconSquare from '~icons/lucide/square'
 import IconStar from '~icons/lucide/star'
+import IconStickyNote from '~icons/lucide/sticky-note'
 import IconTriangle from '~icons/lucide/triangle'
 import IconType from '~icons/lucide/type'
 
@@ -24,5 +26,7 @@ export const toolIcons: Record<Tool, Component> = {
   STAR: IconStar,
   PEN: IconPenTool,
   TEXT: IconType,
-  HAND: IconHand
+  HAND: IconHand,
+  STICKY: IconStickyNote,
+  CONNECTOR: IconLink
 }

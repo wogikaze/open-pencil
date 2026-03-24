@@ -64,6 +64,8 @@ export type Tool =
   | 'TEXT'
   | 'PEN'
   | 'HAND'
+  | 'STICKY'
+  | 'CONNECTOR'
 
 export interface ToolDef {
   key: Tool
@@ -81,6 +83,8 @@ export const TOOLS: ToolDef[] = [
     shortcut: 'R',
     flyout: ['RECTANGLE', 'LINE', 'ELLIPSE', 'POLYGON', 'STAR']
   },
+  { key: 'STICKY', label: 'Sticky', shortcut: 'N' },
+  { key: 'CONNECTOR', label: 'Connector', shortcut: 'C' },
   { key: 'PEN', label: 'Pen', shortcut: 'P' },
   { key: 'TEXT', label: 'Text', shortcut: 'T' },
   { key: 'HAND', label: 'Hand', shortcut: 'H' }
@@ -95,7 +99,9 @@ export const TOOL_SHORTCUTS: Partial<Record<string, Tool>> = {
   l: 'LINE',
   t: 'TEXT',
   p: 'PEN',
-  h: 'HAND'
+  h: 'HAND',
+  n: 'STICKY',
+  c: 'CONNECTOR'
 }
 
 const BLACK_FILL: Fill = {

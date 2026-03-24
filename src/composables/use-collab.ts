@@ -12,9 +12,9 @@ import {
   ROOM_ID_CHARS,
   YJS_JSON_FIELDS
 } from '@/constants'
+import { randomIndex } from '@open-pencil/core'
 
 import type { EditorStore } from '@/stores/editor'
-import { randomIndex } from '@open-pencil/core'
 import type { Color, SceneNode } from '@open-pencil/core'
 import type { Room } from 'trystero'
 
@@ -32,6 +32,7 @@ export interface CollabState {
   peers: RemotePeer[]
   localName: string
   localColor: Color
+  isAnonymous: boolean
 }
 
 export function useCollab(store: EditorStore) {
@@ -41,7 +42,8 @@ export function useCollab(store: EditorStore) {
     roomId: null,
     peers: [],
     localName: storedName.value,
-    localColor: PEER_COLORS[randomIndex(PEER_COLORS.length)]
+    localColor: PEER_COLORS[randomIndex(PEER_COLORS.length)],
+    isAnonymous: false
   })
 
   let ydoc: Y.Doc | null = null
@@ -401,8 +403,8 @@ export function useCollab(store: EditorStore) {
   function broadcastAwareness() {
     if (!awareness) return
     awareness.setLocalStateField('user', {
-      name: state.value.localName,
-      color: state.value.localColor
+      name: state.value.isAnonymous ? 'Anonymous' : state.value.localName,
+      color: state.value.isAnonymous ? { r: 0.53, g: 0.53, b: 0.53, a: 1 } : state.value.localColor
     })
   }
 
@@ -455,6 +457,11 @@ export function useCollab(store: EditorStore) {
   function setLocalName(name: string) {
     state.value.localName = name
     storedName.value = name
+    broadcastAwareness()
+  }
+
+  function toggleAnonymous() {
+    state.value.isAnonymous = !state.value.isAnonymous
     broadcastAwareness()
   }
 
@@ -518,6 +525,7 @@ export function useCollab(store: EditorStore) {
     updateCursor,
     updateSelection,
     setLocalName,
+    toggleAnonymous,
     followPeer,
     tickFollow
   }
